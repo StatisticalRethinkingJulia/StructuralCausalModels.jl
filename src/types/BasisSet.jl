@@ -44,7 +44,8 @@ function d_sep_combinations(dag::DAG, bs::Vector{Symbol})
   cs = Vector{Symbol}[Symbol[]]
   if length(bs) > 2
     for c in combinations(bs[3:end])
-      push!(cs, c)
+      # Combinatorics >= 1.1 also yields the empty combination, already in cs
+      isempty(c) || push!(cs, c)
     end
   end
   bs_new = Vector{Symbol}[]
