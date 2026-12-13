@@ -5,3 +5,6 @@
 /docs/build
 Manifest.toml
 tmp
+
+# macOS Finder files
+.DS_Store
